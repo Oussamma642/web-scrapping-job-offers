@@ -1,0 +1,48 @@
+{
+  "total_offres": 81,
+  "offres_avec_teletravail": 5,
+  "top_10_villes": {
+    "Casablanca": 36,
+    "Rabat": 29,
+    "Non précisé": 13,
+    "Agadir": 1,
+    "Marrakech": 1,
+    "Laâyoune": 1
+  },
+  "top_10_competences": {
+    "r": 5,
+    "java": 4,
+    "cloud": 3,
+    "sql": 3,
+    "devops": 2,
+    "python": 2,
+    "ia": 2,
+    "oracle": 1,
+    "powerbi": 1,
+    "machine learning": 1
+  },
+  "repartition_contrats": {
+    "CDI": 76,
+    "CDD": 2,
+    "Autre": 2,
+    "Stage": 1
+  },
+  "repartition_experience": {
+    "Confirmé (5 à 10 ans)": 23,
+    "Intermédiaire (3 à 5 ans)": 21,
+    "Intermédiaire (3 à 5 ans) - Confirmé (5 à 10 ans)": 10,
+    "Junior (1 à 3 ans)": 7,
+    "Junior (1 à 3 ans) - Intermédiaire (3 à 5 ans)": 6,
+    "Expert (10 à 20 ans)": 5,
+    "Confirmé (5 à 10 ans) - Expert (10 à 20 ans)": 4,
+    "Débutant ( - 1 an)": 3
+  },
+  "repartition_niveau": {
+    "Bac +5 et plus Minimum - Master": 14,
+    "Bac +5 et plus Minimum - Ecole d'ingénieur - Master": 13,
+    "Bac +5 et plus Minimum - Ecole d'ingénieur": 12,
+    "Bac +5 et plus Minimum": 10,
+    "Bac +5 et plus - Ecole d'ingénieur": 5,
+    "Bac +5 et plus - Master": 4
+  }
+}
