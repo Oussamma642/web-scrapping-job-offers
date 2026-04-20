@@ -94,7 +94,6 @@ def scrape_strategie_B(keyword, max_pages=50):
 def sauvegarder_urls_csv(urls, nom_fichier="urls_collectees.csv"):
     """
     Sauvegarde la liste des URLs dans un fichier CSV.
-    Pourquoi CSV ? Format simple, lisible, et réutilisable par les scripts suivants.
     """
     # Création du dossier data/brutes/ s'il n'existe pas encore
     os.makedirs(DATA_BRUTES, exist_ok=True)

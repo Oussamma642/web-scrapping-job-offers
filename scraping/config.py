@@ -15,7 +15,7 @@ DELAY_MAX = 4             # Délai maximum entre requêtes (secondes)
 
 # --- CHEMINS DES FICHIERS ---
 # os.path.dirname(__file__) = dossier où se trouve config.py (= scraping/)
-# os.path.join(...) construit le chemin correctement (Windows et Linux)
+# os.path.join(...) construit le chemin correctement 
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))  # = projet_emploi/
 
 DATA_BRUTES    = os.path.join(BASE_DIR, "data", "brutes")

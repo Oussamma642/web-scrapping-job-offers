@@ -23,9 +23,9 @@ from nltk.stem import SnowballStemmer
 # 'punkt'        : modèle de tokenisation (découpe le texte en mots)
 # 'stopwords'    : liste des mots vides par langue
 # 'punkt_tab'    : tables de données pour punkt (requis dans versions récentes)
-nltk.download('punkt',     quiet=True)
-nltk.download('stopwords', quiet=True)
-nltk.download('punkt_tab', quiet=True)
+# nltk.download('punkt',     quiet=True)
+# nltk.download('stopwords', quiet=True)
+# nltk.download('punkt_tab', quiet=True)
 
 # Import de la config (chemins des dossiers)
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'scraping'))
@@ -249,10 +249,6 @@ def nettoyer_offre(offre_brute):
 def sauvegarder_csv_nettoye(offres_nettoyees, nom_fichier="offres_nettoyees.csv"):
     """
     Sauvegarde les offres nettoyées en CSV.
-    Pourquoi CSV ici (et pas JSON comme l'étape précédente) ?
-    → Les données sont maintenant PLATES (plus de listes imbriquées).
-    → Le CSV est parfait pour l'analyse avec pandas à l'étape suivante.
-    → Le prof demande explicitement un CSV pour les données nettoyées.
     """
     os.makedirs(DATA_NETTOYEES, exist_ok=True)
     chemin = os.path.join(DATA_NETTOYEES, nom_fichier)
