@@ -71,7 +71,10 @@ def get_job_urls(keyword, page=1):
         # On parcourt TOUS les liens <a href="..."> du document
         # Le filtre '/offre-emploi' dans href permet d'isoler uniquement les offres
         # (et d'ignorer les liens de navigation, footer, etc.)
-        for a_tag in soup.find_all('a', href=True):
+        for a_tag in soup.find_all('a', href=True): # à beuatiful soup: trouve-moi toutes les balises <a> qui ont un attribut href
+            
+            # Pour chaque balise <a> trouvée, on extrait la valeur de l'attribut href.
+            # <a href="/offre-emploi-data-analyst-...html">  →  href = "/offre-emploi-data-analyst-...html"
             href = a_tag['href']
 
             if '/offre-emploi' in href:

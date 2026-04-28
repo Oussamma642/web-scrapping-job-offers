@@ -114,6 +114,15 @@ def dedoublonner_liste(liste):
 # ÉTAPE 2 & 3 & 4 — TOKENISATION, STOP WORDS, LEMMATISATION
 # ============================================================
 
+'''
+Le stemming réduit chaque mot à sa racine commune pour que des formes différentes du même mot soient traitées comme identiques lors de l'analyse. 
+Le choix de SnowballStemmer de NLTK plutôt que spaCy parce qu'il est plus léger, 
+déjà intégré à NLTK, et suffisant pour ce TP. 
+La différence avec la lemmatisation c'est que le stemming tronque le mot mécaniquement 
+— le résultat n'est pas toujours un vrai mot français — alors que la lemmatisation retourne toujours la forme canonique du dictionnaire."
+'''
+
+# stemming: réduire les mots à leur racine
 # Initialisation du stemmer français (Snowball = algorithme de stemming)
 # Pourquoi Snowball et pas un lemmatiseur ?
 # → spaCy avec modèle français est plus lourd à installer.

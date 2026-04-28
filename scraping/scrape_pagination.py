@@ -18,41 +18,9 @@ from config import KEYWORD, MAX_PAGES, DELAY_MIN, DELAY_MAX, DATA_BRUTES
 
 
 # ============================================================
-# STRATÉGIE A — Nombre fixe de pages
+# Scrapping — Détection automatique de la fin
 # ============================================================
-def scrape_strategie_A(keyword, max_pages):
-    """
-    Scrape un nombre FIXE de pages, sans vérifier si elles sont vides.
-
-    Avantage  : simple, prévisible
-    Limite    : peut scraper des pages vides en fin de résultats
-    """
-    all_urls = []
-
-    print(f"\n[STRATÉGIE A] '{keyword}' sur {max_pages} pages")
-    print("=" * 55)
-
-    for page_num in range(1, max_pages + 1):
-        urls_page = get_job_urls(keyword, page=page_num)
-
-        # extend() ajoute chaque élément de urls_page dans all_urls
-        # append() aurait ajouté la liste entière comme UN seul élément
-        all_urls.extend(urls_page)
-
-        print(f"  [+] Page {page_num} : {len(urls_page)} offres | Cumul : {len(all_urls)}")
-
-        if page_num < max_pages:
-            delai = random.uniform(DELAY_MIN, DELAY_MAX)
-            print(f"  [~] Pause {delai:.1f}s...")
-            time.sleep(delai)
-
-    return all_urls
-
-
-# ============================================================
-# STRATÉGIE B — Détection automatique de la fin
-# ============================================================
-def scrape_strategie_B(keyword, max_pages=50):
+def scrape_urls_pages(keyword, max_pages=50):
     """
     Scrape jusqu'à ce qu'une page soit vide OU que max_pages soit atteint.
     max_pages ici est un FILET DE SÉCURITÉ pour éviter une boucle infinie.
@@ -116,18 +84,12 @@ def sauvegarder_urls_csv(urls, nom_fichier="urls_collectees.csv"):
 # ============================================================
 if __name__ == "__main__":
 
-    # --- STRATÉGIE A ---
-    urls_A = scrape_strategie_A(KEYWORD, max_pages=MAX_PAGES)
+    # --- Scarrping ---
+    urls_collectees = scrape_urls_pages(KEYWORD, max_pages=50)
 
     print(f"\n{'='*55}")
-    print(f"[A] Total : {len(urls_A)} URLs")
-
-    # --- STRATÉGIE B ---
-    urls_B = scrape_strategie_B(KEYWORD, max_pages=50)
-
-    print(f"\n{'='*55}")
-    print(f"[B] Total : {len(urls_B)} URLs")
+    print(f"[B] Total : {len(urls_collectees)} URLs")
 
     # --- SAUVEGARDE ---
     # On utilise les résultats de la Stratégie B (plus complète)
-    sauvegarder_urls_csv(urls_B)
+    sauvegarder_urls_csv(urls_collectees)

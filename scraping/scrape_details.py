@@ -29,7 +29,6 @@ import sys
 sys.path.append(os.path.dirname(__file__))
 from config import HEADERS, DATA_BRUTES, DELAY_MIN, DELAY_MAX
 
-
 def extraire_details_offre(url):
     """
     Visite une URL d'offre et extrait tous les détails disponibles.
@@ -244,7 +243,6 @@ if __name__ == "__main__":
             offres.append(details)
 
         # Pause polie entre chaque requête
-        # On ne fait pas de pause après la dernière URL (inutile)
         if i < total:
             delai = random.uniform(DELAY_MIN, DELAY_MAX)
             time.sleep(delai)
